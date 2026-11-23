@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T15:32:00-03:00",
+  "title": "Design System: La Guarida Tienda de Mascotas",
+  "extensions": {
+    "colorMeta": {
+      "cream-paper": {
+        "role": "neutral",
+        "displayName": "Cream Paper",
+        "canonical": "oklch(96.2% 0.014 84)",
+        "tonalRamp": ["#26211D", "#463E38", "#635A52", "#8C8277", "#B8B0A2", "#D8D0C1", "#EFEAE0", "#F6F2E8"]
+      },
+      "butter-cta": {
+        "role": "primary",
+        "displayName": "Butter CTA",
+        "canonical": "oklch(93.1% 0.11 88)",
+        "tonalRamp": ["#422F00", "#5E4300", "#7D5B04", "#9E770B", "#C49A27", "#E6BE53", "#FFE89E", "#FFF6D6"]
+      },
+      "sage-base": {
+        "role": "secondary",
+        "displayName": "Sage Base",
+        "canonical": "oklch(60.4% 0.068 188)",
+        "tonalRamp": ["#163634", "#285854", "#3B726E", "#528E88", "#79ACA7", "#A5CAC6", "#CDE3E1", "#E4EFEF"]
+      },
+      "azuki-brand": {
+        "role": "tertiary",
+        "displayName": "Azuki Brand",
+        "canonical": "oklch(44.8% 0.138 356)",
+        "tonalRamp": ["#3B0E21", "#5C1936", "#732245", "#882C53", "#A85175", "#C7829E", "#E3BACB", "#F3E6EC"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Main textbook welcome headline." },
+      "headline": { "displayName": "Headline", "purpose": "Category section headers and drawer header." },
+      "title": { "displayName": "Title", "purpose": "Product names in the open catalog ledger." },
+      "body": { "displayName": "Body", "purpose": "Descriptions, instructions, and form inputs." },
+      "label": { "displayName": "Label", "purpose": "Filter options, dietary tags, weight pills, and tabular prices." }
+    },
+    "shadows": [
+      { "name": "button-lip", "value": "0 1px 0 #9E770B", "purpose": "Tactile bottom edge on primary #FFE89E action buttons." },
+      { "name": "drawer-overlay", "value": "-8px 0 24px rgba(38, 33, 29, 0.12)", "purpose": "Slide-over native <dialog> order drawer." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Crisp, natural deceleration for drawer slide-in and filter feedback." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tactile butter-yellow button with dark sumi ink text and 1.5px ochre border.",
+      "html": "<button class=\"ds-btn-primary\">+ Agregar al pedido</button>",
+      "css": ".ds-btn-primary { background: #FFE89E; color: #26211D; border: 1.5px solid #9E770B; box-shadow: 0 1px 0 #9E770B; border-radius: 6px; padding: 10px 16px; font-weight: 700; font-size: 0.875rem; cursor: pointer; transition: background 0.15s ease, transform 0.1s ease; } .ds-btn-primary:hover { background: #F8DC7E; } .ds-btn-primary:focus-visible { outline: 2px solid #285854; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); box-shadow: none; }"
+    },
+    {
+      "name": "Weight Radio Pill",
+      "kind": "chip",
+      "refersTo": "pill-selected",
+      "description": "Interactive package weight selector pill using tabular numerals.",
+      "html": "<button role=\"radio\" aria-checked=\"true\" class=\"ds-pill-weight\">3 kg</button>",
+      "css": ".ds-pill-weight { background: #26211D; color: #F6F2E8; border: 1px solid #26211D; border-radius: 6px; padding: 6px 12px; font-weight: 700; font-size: 0.8125rem; font-variant-numeric: tabular-nums; cursor: pointer; } .ds-pill-weight:focus-visible { outline: 2px solid #285854; outline-offset: 2px; }"
+    },
+    {
+      "name": "Dietary Sage Badge",
+      "kind": "chip",
+      "refersTo": "badge-sage",
+      "description": "Read-only tag indicating animal or special nutritional need.",
+      "html": "<span class=\"ds-badge-sage\">Cuidado Renal</span>",
+      "css": ".ds-badge-sage { background: #E4EFEF; color: #285854; border-radius: 6px; padding: 3px 8px; font-weight: 600; font-size: 0.75rem; display: inline-block; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Friendly Japanese Language Textbook (Kyōkasho Catalog)",
+    "overview": "La Guarida's visual identity draws directly from modern Japanese language textbooks and neighborhood stationery: an aesthetic that is playful and welcoming without ever crossing into childish clutter.",
+    "keyCharacteristics": [
+      "Warm unbleached cream paper canvas (#F6F2E8) that prevents eye strain and harmonizes with Irasutoya watercolor illustrations.",
+      "Open textbook ledger rows divided by 1px hairlines instead of repetitive boxed product cards.",
+      "Guaranteed WCAG 2.2 AA/AAA contrast by pairing pastel fills (#FFE89E, #E4EFEF) with dark charcoal (#26211D) or deep forest-sage (#285854) ink.",
+      "Bilingual-ready typography (Zen Maru Gothic + Noto Sans JP) with tabular-nums for package weights, quantities, and prices."
+    ],
+    "rules": [
+      { "name": "The Dark-Ink-on-Pastel Rule", "body": "Never place white text on #FFE89E (Butter CTA) or #528E88 (Sage Base). Every pastel or mid-tone surface in La Guarida uses Sumi Ink (#26211D), Sage Deep (#285854), or Ochre Deep (#5E4300) to guarantee >=6.4:1 contrast.", "section": "colors" },
+      { "name": "The Single Active Pill Rule", "body": "To prevent the active weight pill (3 kg) from visually competing with the yellow '+ Agregar' button right next to it, the active weight pill uses solid Sumi Ink (#26211D) with Cream Paper text (#F6F2E8).", "section": "colors" },
+      { "name": "The No-Eyebrow Rule", "body": "Never place an ALL-CAPS tracked-out kicker/eyebrow above headings or product titles.", "section": "typography" },
+      { "name": "The Open Ledger Rule", "body": "Product listings and filter sidebars sit directly on the cream paper canvas divided by 1px hairlines (#D8D0C1), never wrapped inside individual shadowed cards or nested boxes.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use open horizontal ledger rows separated by 1px solid #D8D0C1 lines for product listings and cart items.",
+      "Do use font-variant-numeric: tabular-nums on every weight pill (1.5 kg, 3 kg, 15 kg), quantity counter, and price readout.",
+      "Do pair #FFE89E buttons with #26211D dark text and a #9E770B border to maintain WCAG AAA text contrast and 3:1 control boundary contrast."
+    ],
+    "donts": [
+      "Don't wrap product rows, filter groups, or cart items inside nested bordered cards.",
+      "Don't place ALL-CAPS monospace eyebrows above headings or product titles.",
+      "Don't use Slackey or multi-colored letter fills anywhere in the web UI outside the brand logo."
+    ]
+  }
+}

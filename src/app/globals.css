@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   LA GUARIDA — 3-TIER DESIGN SYSTEM TOKENS (DESIGN.md Canonical Source)
+   Palette B1 Refined:
+   - Warm Cream Paper (#F6F2E8) & Warm Card (#FCFBF8)
+   - Butter CTA (#FFE89E) & Mustard Active Highlight (#E6B84D) replacing harsh black
+   - Warm Banner Tint (#FFF6D6) with Mustard Border (#D4B24C)
+   ========================================================================== */
+
+:root {
+  /* Tier 1: Primitives */
+  --color-cream-paper: #F6F2E8;
+  --color-warm-card: #FCFBF8;
+  --color-border-sand: #D8D0C1;
+  --color-border-strong: #B8B0A2;
+  --color-sumi-ink: #26211D;
+  --color-ink-muted: #635A52;
+
+  --color-butter-banner: #FFF6D6;
+  --color-butter-cta: #FFE89E;
+  --color-mustard-active: #E6B84D;
+  --color-mustard-border: #D4B24C;
+  --color-ochre-border: #9E770B;
+  --color-ochre-deep: #5E4300;
+
+  --color-sage-base: #528E88;
+  --color-sage-tint: #E4EFEF;
+  --color-sage-border: #B8D4D2;
+  --color-sage-deep: #285854;
+
+  --color-berry-logo: #9F195B;
+  --color-azuki-tint: #F3E6EC;
+  --color-azuki-deep: #5C1936;
+  --color-status-error: #9E2A2B;
+
+  /* Tier 2: Semantic Roles */
+  --bg-canvas: var(--color-cream-paper);
+  --bg-elevated: var(--color-warm-card);
+  --bg-callout: var(--color-butter-banner);
+  --text-primary: var(--color-sumi-ink);
+  --text-secondary: var(--color-ink-muted);
+  --border-subtle: var(--color-border-sand);
+  --border-control: var(--color-border-strong);
+  --action-primary-bg: var(--color-butter-cta);
+  --action-primary-hover: var(--color-mustard-active);
+  --action-primary-text: var(--color-sumi-ink);
+  --action-primary-border: var(--color-ochre-border);
+  --highlight-active-bg: var(--color-mustard-active);
+  --highlight-active-border: var(--color-ochre-border);
+  --focus-ring: var(--color-ochre-border);
+
+  /* Tier 3: Layout, Shape & Motion */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  margin: 0;
+}
+
+::selection {
+  background-color: var(--color-butter-cta);
+  color: var(--color-sumi-ink);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Tactile Primary Button (#FFE89E + #26211D text + 1.5px #9E770B border) */
+.btn-primary {
+  background-color: var(--action-primary-bg);
+  color: var(--action-primary-text);
+  border: 1.5px solid var(--action-primary-border);
+  box-shadow: 0 1px 0 var(--action-primary-border);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  transition: background-color 140ms ease, transform 90ms ease, box-shadow 90ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--action-primary-hover);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Warm Mustard Highlight for Active Tabs, Filters, and Selected Weight Pills */
+.pill-active {
+  background-color: var(--highlight-active-bg);
+  color: var(--color-sumi-ink);
+  border-color: var(--highlight-active-border);
+  font-weight: 700;
+}
+
+/* Native <dialog> Slide-Over Order Drawer */
+dialog.order-drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(100vw, 500px);
+  border: none;
+  border-left: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  padding: 0;
+  box-shadow: -8px 0 24px rgba(38, 33, 29, 0.14);
+}
+
+dialog.order-drawer::backdrop {
+  background-color: rgba(38, 33, 29, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
