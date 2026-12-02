@@ -50,10 +50,58 @@
   --highlight-active-border: var(--color-ochre-border);
   --focus-ring: var(--color-ochre-border);
 
-  /* Tier 3: Layout, Shape & Motion */
+  /* Tier 3: Layout, Shape, Scrollbar & Motion */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
+  --scrollbar-thumb: #528E88;
+  --scrollbar-track: #EFE5CC;
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --scrollbar-thumb: #26211D;
+    --scrollbar-track: #FCFBF8;
+  }
+}
+
+html,
+dialog.order-drawer {
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Legacy fallback for WebKit/Blink browsers without standard scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  html,
+  dialog.order-drawer {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar,
+  dialog.order-drawer::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  html::-webkit-scrollbar-thumb,
+  dialog.order-drawer::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 6px;
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-track,
+  dialog.order-drawer::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
 }
 
 html {
@@ -62,13 +110,72 @@ html {
   font-family: var(--font-body), system-ui, -apple-system, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 5.5rem;
+  scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 body {
   background-color: var(--bg-canvas);
+  background-image: linear-gradient(
+    180deg,
+    #F1E6C8 0%,
+    #F6F2E8 35%,
+    #F5EFE0 70%,
+    #EFE4C6 100%
+  );
+  background-attachment: fixed;
   color: var(--text-primary);
+  line-height: 1.5;
+  overflow-wrap: break-word;
   min-height: 100dvh;
   margin: 0;
+  position: relative;
+}
+
+/* Mustard Paw-Print Margin Watermark below the Header:
+   Uses warm mustard (#D49B1A at 22% opacity), positioned below the sticky header (top: 64px)
+   and concentrated along the left and right margins so cards and text pop cleanly. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(230, 184, 77, 0.16) 0%,
+      rgba(246, 242, 232, 0) 65%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23D49B1A' fill-opacity='0.22'%3E%3Cg transform='translate(38 42) rotate(-16)'%3E%3Cellipse cx='0' cy='8' rx='13' ry='10'/%3E%3Cellipse cx='-13' cy='-6' rx='4.5' ry='6.2' transform='rotate(-18 -13 -6)'/%3E%3Cellipse cx='-4.5' cy='-12' rx='4.5' ry='6.5' transform='rotate(-6 -4.5 -12)'/%3E%3Cellipse cx='4.5' cy='-12' rx='4.5' ry='6.5' transform='rotate(6 4.5 -12)'/%3E%3Cellipse cx='13' cy='-6' rx='4.5' ry='6.2' transform='rotate(18 13 -6)'/%3E%3C/g%3E%3Cg transform='translate(132 128) rotate(14)'%3E%3Cellipse cx='0' cy='8' rx='13' ry='10'/%3E%3Cellipse cx='-13' cy='-6' rx='4.5' ry='6.2' transform='rotate(-18 -13 -6)'/%3E%3Cellipse cx='-4.5' cy='-12' rx='4.5' ry='6.5' transform='rotate(-6 -4.5 -12)'/%3E%3Cellipse cx='4.5' cy='-12' rx='4.5' ry='6.5' transform='rotate(6 4.5 -12)'/%3E%3Cellipse cx='13' cy='-6' rx='4.5' ry='6.2' transform='rotate(18 13 -6)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 180px 180px;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 16%,
+    rgba(0, 0, 0, 0.28) 32%,
+    rgba(0, 0, 0, 0.28) 68%,
+    rgba(0, 0, 0, 0.92) 84%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 16%,
+    rgba(0, 0, 0, 0.28) 32%,
+    rgba(0, 0, 0, 0.28) 68%,
+    rgba(0, 0, 0, 0.92) 84%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 ::selection {
@@ -94,6 +201,31 @@ p {
   outline-offset: 2px;
 }
 
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+/* Accessible Skip-to-Main-Content Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background-color: var(--color-berry-logo);
+  color: var(--color-warm-card);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  top: 0.75rem;
+  outline: 2px solid var(--color-sumi-ink);
+  outline-offset: 2px;
+}
+
 /* Tactile Primary Button (#FFE89E + #26211D text + 1.5px #9E770B border) */
 .btn-primary {
   background-color: var(--action-primary-bg);
@@ -114,14 +246,6 @@ p {
   box-shadow: none;
 }
 
-/* Warm Mustard Highlight for Active Tabs, Filters, and Selected Weight Pills */
-.pill-active {
-  background-color: var(--highlight-active-bg);
-  color: var(--color-sumi-ink);
-  border-color: var(--highlight-active-border);
-  font-weight: 700;
-}
-
 /* Native <dialog> Slide-Over Order Drawer */
 dialog.order-drawer {
   margin: 0 0 0 auto;
@@ -134,6 +258,7 @@ dialog.order-drawer {
   color: var(--text-primary);
   padding: 0;
   box-shadow: -8px 0 24px rgba(38, 33, 29, 0.14);
+  overscroll-behavior: contain;
 }
 
 dialog.order-drawer::backdrop {

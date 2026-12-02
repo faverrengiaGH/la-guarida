@@ -6,13 +6,19 @@
  * without modifying component code.
  */
 
-export type ProductCategory =
+export type DefaultProductCategory =
   | "Alimentos"
   | "Piedritas"
   | "Húmedos"
   | "Juguetes"
   | "Correas y Arneses"
   | "Rascadores";
+
+/**
+ * ProductCategory allows default seeded categories as well as custom categories
+ * created dynamically from the Admin Panel.
+ */
+export type ProductCategory = DefaultProductCategory | (string & {});
 
 export type AnimalType = "Gato" | "Perro" | "Ambos";
 
@@ -43,6 +49,12 @@ export interface CatalogProduct {
   readonly animal: AnimalType;
   readonly dietaryNeeds: readonly DietaryNeed[];
   readonly description: string;
+  /** Optional custom product image URL; falls back to the category's Irasutoya illustration if omitted or if loading fails */
+  readonly imageUrl?: string;
+  /** Shows a Logo Berry (#9F195B) "Más vendido" tab over the product card illustration */
+  readonly isBestSeller?: boolean;
+  /** Optional promotional percentage discount (1–90) deducted directly from each variant's priceArs */
+  readonly discountPercent?: number;
   readonly variants: readonly [ProductWeightVariant, ...ProductWeightVariant[]];
 }
 
@@ -74,6 +86,7 @@ export const CATALOG_PRODUCTS: readonly CatalogProduct[] = [
     animal: "Gato",
     dietaryNeeds: ["Adulto"],
     description: "Fórmula completa con proteínas de alta digestibilidad y prebióticos para gatos adultos.",
+    isBestSeller: true,
     variants: [
       { id: "exc-cat-ad-1kg", weightLabel: "1 kg", weightKg: 1, priceArs: 7400, available: true },
       { id: "exc-cat-ad-3kg", weightLabel: "3 kg", weightKg: 3, priceArs: 18500, available: true },
@@ -115,6 +128,8 @@ export const CATALOG_PRODUCTS: readonly CatalogProduct[] = [
     animal: "Perro",
     dietaryNeeds: ["Adulto"],
     description: "Alimento balanceado con pollo y arroz para perros adultos de condición corporal normal.",
+    isBestSeller: true,
+    discountPercent: 10,
     variants: [
       { id: "exc-dog-ad-3kg", weightLabel: "3 kg", weightKg: 3, priceArs: 12900, available: true },
       { id: "exc-dog-ad-15kg", weightLabel: "15 kg", weightKg: 15, priceArs: 48500, available: true },
@@ -241,12 +256,22 @@ export const CATALOG_PRODUCTS: readonly CatalogProduct[] = [
   },
 ] as const;
 
-export const ALL_BRANDS: readonly string[] = Array.from(
-  new Set(CATALOG_PRODUCTS.map((p) => p.brand))
-);
-
 export function formatArs(amount: number): string {
   return "$ " + Math.round(amount).toLocaleString("es-AR");
+}
+
+/**
+ * Calculates the final ARS price after applying an optional percentage discount (1-90%).
+ */
+export function getEffectivePriceArs(
+  basePriceArs: number,
+  discountPercent?: number
+): number {
+  if (!discountPercent || discountPercent <= 0) {
+    return Math.round(basePriceArs);
+  }
+  const clamped = Math.min(90, Math.max(0, discountPercent));
+  return Math.max(0, Math.round(basePriceArs * (1 - clamped / 100)));
 }
 
 /**
