@@ -6,20 +6,34 @@ A design-engineered, local-first e-commerce catalog, WhatsApp order builder, and
 
 Built around a **Japanese Language Textbook (*Kyōkasho*)** visual system, **WCAG 2.2 AA+** accessibility, **zero-trust OWASP ASVS 5.0** validation, and **SEO + AI Search (GEO)** discoverability.
 
+![La Guarida — Admin Panel & Kyōkasho Design System](./docs/screenshots/admin-panel.png)
+
 ---
 
 ## Table of Contents
-1. [Problem & Product Scope](#1-problem--product-scope)
-2. [Design & Engineering Workflow (CV / Portfolio Overview)](#2-design--engineering-workflow-cv--portfolio-overview)
-3. [Visual Direction & Design Token Architecture](#3-visual-direction--design-token-architecture)
-4. [System Architecture & Key Features](#4-system-architecture--key-features)
-5. [Accessibility (WCAG 2.2 AA+) & Security Guarantees](#5-accessibility-wcag-22-aa--security-guarantees)
-6. [SEO & AI Search (GEO) Architecture](#6-seo--ai-search-geo-architecture)
-7. [Local Setup & Verification](#7-local-setup--verification)
+1. [Project Status & Pre-Launch Roadmap](#1-project-status--pre-launch-roadmap)
+2. [Problem & Product Scope](#2-problem--product-scope)
+3. [Design & Engineering Workflow (CV / Portfolio Overview)](#3-design--engineering-workflow-cv--portfolio-overview)
+4. [Visual Direction & Design Token Architecture](#4-visual-direction--design-token-architecture)
+5. [System Architecture & Key Features](#5-system-architecture--key-features)
+6. [Accessibility (WCAG 2.2 AA+) & Security Guarantees](#6-accessibility-wcag-22-aa--security-guarantees)
+7. [SEO & AI Search (GEO) Architecture](#7-seo--ai-search-geo-architecture)
+8. [Local Setup & Verification](#8-local-setup--verification)
 
 ---
 
-## 1. Problem & Product Scope
+## 1. Project Status & Pre-Launch Roadmap
+
+**Current Status:** **Feature-Complete (Pre-Launch / Staging)**. All storefront, SQLite/Turso persistence, admin back-office, security, accessibility, and SEO/GEO features are implemented and verified locally (`npm run lint`, `test:security`, `test:a11y`, and `next build` all pass).
+
+**Remaining Off-Site Launch Tasks:**
+- [ ] Replace the placeholder WhatsApp mobile number in `src/config/site.ts` with the store's dedicated mobile line (fixed landline `0342 500-0000` and Google Business hours are already live).
+- [ ] Load the shop's full supplier price list and custom product photos via `/admin`.
+- [ ] Deploy to Vercel with production `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `TURSO_DATABASE_URL`, and `NEXT_PUBLIC_SITE_URL`, then submit `/sitemap.xml` to Google Search Console and Bing Webmaster Tools (for ChatGPT Search indexing).
+
+---
+
+## 2. Problem & Product Scope
 
 Local pet shops in Argentina often lose mobile customers to slow social-media DMs or bloated e-commerce checkouts that force account creation before showing bag weights or prices. Meanwhile, fluctuating supplier price lists require frequent bulk price updates or temporary *"consult price via WhatsApp"* modes.
 

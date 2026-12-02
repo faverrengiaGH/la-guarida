@@ -6,20 +6,34 @@ Catálogo digital, armador de pedidos por WhatsApp y panel de administración co
 
 Diseñado y construido con una estética editorial inspirada en **libros de texto japoneses (*Kyōkasho*)**, accesibilidad **WCAG 2.2 AA+**, validación **Zero-Trust (OWASP ASVS 5.0)** y optimización para **SEO tradicional y buscadores con IA (GEO)**.
 
+![La Guarida — Panel de Administración y Sistema Visual Kyōkasho](./docs/screenshots/admin-panel.png)
+
 ---
 
 ## Índice
-1. [Problema y Alcance del Producto](#1-problema-y-alcance-del-producto)
-2. [Flujo de Trabajo de Diseño e Ingeniería (CV / Entrevistas)](#2-flujo-de-trabajo-de-diseño-e-ingeniería-cv--entrevistas)
-3. [Dirección Visual y Arquitectura de Tokens](#3-dirección-visual-y-arquitectura-de-tokens)
-4. [Arquitectura del Sistema y Funcionalidades Clave](#4-arquitectura-del-sistema-y-funcionalidades-clave)
-5. [Garantías de Accesibilidad (WCAG 2.2 AA+) y Ciberseguridad](#5-garantías-de-accesibilidad-wcag-22-aa-y-ciberseguridad)
-6. [Arquitectura de SEO y Búsqueda con IA (GEO)](#6-arquitectura-de-seo-y-búsqueda-con-ia-geo)
-7. [Instalación Local y Verificación](#7-instalación-local-y-verificación)
+1. [Estado del Proyecto y Hoja de Ruta Pre-Lanzamiento](#1-estado-del-proyecto-y-hoja-de-ruta-pre-lanzamiento)
+2. [Problema y Alcance del Producto](#2-problema-y-alcance-del-producto)
+3. [Flujo de Trabajo de Diseño e Ingeniería (CV / Entrevistas)](#3-flujo-de-trabajo-de-diseño-e-ingeniería-cv--entrevistas)
+4. [Dirección Visual y Arquitectura de Tokens](#4-dirección-visual-y-arquitectura-de-tokens)
+5. [Arquitectura del Sistema y Funcionalidades Clave](#5-arquitectura-del-sistema-y-funcionalidades-clave)
+6. [Garantías de Accesibilidad (WCAG 2.2 AA+) y Ciberseguridad](#6-garantías-de-accesibilidad-wcag-22-aa-y-ciberseguridad)
+7. [Arquitectura de SEO y Búsqueda con IA (GEO)](#7-arquitectura-de-seo-y-búsqueda-con-ia-geo)
+8. [Instalación Local y Verificación](#8-instalación-local-y-verificación)
 
 ---
 
-## 1. Problema y Alcance del Producto
+## 1. Estado del Proyecto y Hoja de Ruta Pre-Lanzamiento
+
+**Estado actual:** **Funcionalidades completas (Pre-lanzamiento / Staging)**. Toda la tienda, persistencia SQLite/Turso, panel de administración, seguridad, accesibilidad y SEO/GEO están implementados y verificados (`npm run lint`, `test:security`, `test:a11y` y `next build` pasan sin errores).
+
+**Tareas pendientes fuera del código antes de salir a producción:**
+- [ ] Reemplazar el número de celular placeholder de WhatsApp en `src/config/site.ts` por la línea móvil definitiva del local (el teléfono fijo `0342 500-0000` y los horarios de Google Business ya están cargados).
+- [ ] Cargar la lista completa de precios actuales y fotos del inventario desde `/admin`.
+- [ ] Desplegar en Vercel con las variables de producción (`ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `TURSO_DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`) y enviar `/sitemap.xml` a Google Search Console y Bing Webmaster Tools (indexación para ChatGPT Search).
+
+---
+
+## 2. Problema y Alcance del Producto
 
 Los pet shops locales suelen perder ventas móviles por depender únicamente de mensajes sueltos en redes sociales o usar carritos complejos que obligan al cliente a registrarse antes de ver precios por kilo. Al mismo tiempo, las listas de precios de proveedores cambian con frecuencia y requieren ajustes masivos rápidos o modos temporales de *"consultar precio por WhatsApp"*.
 
