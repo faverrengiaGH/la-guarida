@@ -56,13 +56,21 @@ export default async function LandingPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
           <LaGuaridaLogo />
 
-          <nav aria-label="Navegación principal" className="flex items-center gap-2 sm:gap-4">
+          <nav aria-label="Navegación principal" className="flex items-center gap-2 sm:gap-3">
             <a
               href="#ubicacion"
-              className="text-sm font-semibold text-[#285854] hover:text-[#26211D] px-2 py-1.5 transition-colors"
+              className="hidden sm:inline-block text-sm font-semibold text-[#285854] hover:text-[#26211D] px-2 py-1.5 transition-colors"
             >
               Ubicación y horarios
             </a>
+            {SITE_CONFIG.isDemoMode && (
+              <Link
+                href="/admin"
+                className="px-3.5 py-2 rounded-[6px] border border-[#528E88] bg-[#E4EFEF]/70 text-sm font-bold text-[#285854] hover:bg-[#E4EFEF] transition-colors inline-flex items-center"
+              >
+                Demo Admin
+              </Link>
+            )}
             <Link
               href="/tienda"
               className="btn-primary px-4 sm:px-5 py-2 text-sm inline-flex items-center"

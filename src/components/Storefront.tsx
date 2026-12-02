@@ -676,8 +676,16 @@ export function Storefront({
             </div>
           </div>
 
-          {/* Right Controls: Order Cart Button ("Mi Pedido") styled in Teal */}
+          {/* Right Controls: Optional Demo Admin Link (Demo Mode only) + Order Cart Button ("Mi Pedido") */}
           <div className="flex items-center gap-2 order-2 sm:order-3">
+            {SITE_CONFIG.isDemoMode && (
+              <Link
+                href="/admin"
+                className="px-3 py-2 rounded-[6px] border border-[#528E88] bg-[#E4EFEF]/70 text-sm font-bold text-[#285854] hover:bg-[#E4EFEF] transition-colors inline-flex items-center"
+              >
+                Demo Admin
+              </Link>
+            )}
             <button
               type="button"
               onClick={openOrderDrawer}
