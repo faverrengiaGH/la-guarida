@@ -621,8 +621,8 @@ function OrdersLogCard({
 
             return (
               <li key={order.id} className="py-4 space-y-2.5">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="space-y-1">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                  <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={`px-2 py-0.5 rounded border text-xs font-bold uppercase ${statusBadgeClass}`}
@@ -2142,7 +2142,7 @@ export function AdminDashboard({
                     }`}
                   >
                     {/* Line 1: Compact Title + Inline Metadata + Quick BestSeller/Promo & Edit/Delete */}
-                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
                       <div className="min-w-0 flex-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                         <h3 className="font-display text-sm font-bold text-[#26211D]">
                           {product.name}
