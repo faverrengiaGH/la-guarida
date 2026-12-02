@@ -649,7 +649,7 @@ export function Storefront({
           </div>
 
           {/* Search Input */}
-          <div className="flex-1 max-w-md min-w-[200px] order-3 sm:order-2 w-full sm:w-auto">
+          <div className="flex-1 max-w-md min-w-0 order-3 sm:order-2 w-full sm:w-auto">
             <label htmlFor="catalog-search" className="sr-only">
               Buscar productos por nombre, marca o dieta especial
             </label>

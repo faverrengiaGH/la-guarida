@@ -1458,7 +1458,7 @@ export function AdminDashboard({
               onSubmit={handleBulkPriceAdjust}
               className="flex flex-wrap items-end gap-2.5 pt-1"
             >
-              <div className="flex-1 min-w-[140px]">
+              <div className="flex-1 min-w-[140px] basis-[150px]">
                 <label
                   htmlFor="bulk-brand"
                   className="block text-xs font-bold text-[#26211D] mb-1"
@@ -1469,7 +1469,7 @@ export function AdminDashboard({
                   id="bulk-brand"
                   value={bulkBrand}
                   onChange={(e) => setBulkBrand(e.target.value)}
-                  className="w-full bg-[#F6F2E8] text-xs font-semibold text-[#26211D] px-2.5 py-2 rounded-[6px] border border-[#B8B0A2]"
+                  className="w-full min-w-0 bg-[#F6F2E8] text-xs font-semibold text-[#26211D] px-2.5 py-2 rounded-[6px] border border-[#B8B0A2]"
                 >
                   <option value="Todas">Todas las marcas ({products.length})</option>
                   {allBrands.map((b) => (
@@ -1480,7 +1480,7 @@ export function AdminDashboard({
                 </select>
               </div>
 
-              <div className="w-28">
+              <div className="w-24 sm:w-28 shrink-0">
                 <label
                   htmlFor="bulk-pct"
                   className="block text-xs font-bold text-[#26211D] mb-1"
@@ -1503,7 +1503,7 @@ export function AdminDashboard({
               <button
                 type="submit"
                 disabled={bulkApplying}
-                className="btn-primary px-3.5 py-2 text-xs cursor-pointer"
+                className="btn-primary w-full sm:w-auto px-3.5 py-2 text-xs cursor-pointer"
               >
                 {bulkApplying ? "Aplicando..." : "Aplicar %"}
               </button>
@@ -1531,7 +1531,7 @@ export function AdminDashboard({
 
             <form
               onSubmit={handleAddCategory}
-              className="flex items-center gap-2 w-full sm:w-auto"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto"
             >
               <label htmlFor="new-category-input" className="sr-only">
                 Nombre de la nueva categoría
@@ -1543,12 +1543,12 @@ export function AdminDashboard({
                 value={newCategoryName}
                 onChange={(e) => setNewCategoryName(e.target.value)}
                 placeholder="Nueva categoría (ej: Camas)..."
-                className="flex-1 sm:w-56 bg-[#F6F2E8] text-xs font-semibold text-[#26211D] px-3 py-2 rounded-[6px] border border-[#B8B0A2]"
+                className="min-w-0 w-full sm:w-56 bg-[#F6F2E8] text-base sm:text-xs font-semibold text-[#26211D] px-3 py-2 rounded-[6px] border border-[#B8B0A2]"
               />
               <button
                 type="submit"
                 disabled={creatingCategory || newCategoryName.trim().length < 2}
-                className="btn-primary px-3.5 py-2 text-xs shrink-0 cursor-pointer"
+                className="btn-primary w-full sm:w-auto px-3.5 py-2 text-xs shrink-0 cursor-pointer"
               >
                 {creatingCategory ? "Creando..." : "Agregar categoría"}
               </button>
@@ -1863,7 +1863,7 @@ export function AdminDashboard({
                       productName={name || "Vista previa"}
                     />
                   </div>
-                  <div className="flex-1 space-y-1.5">
+                  <div className="flex-1 min-w-0 space-y-1.5">
                     <input
                       id="prod-image"
                       type="file"
@@ -1909,7 +1909,7 @@ export function AdminDashboard({
                       key={idx}
                       className="p-2.5 rounded-[8px] bg-[#F6F2E8] border border-[#D8D0C1] space-y-2"
                     >
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <div>
                           <label
                             htmlFor={`var-label-${idx}`}
@@ -2309,7 +2309,7 @@ export function AdminDashboard({
                   de {totalPages})
                 </span>
 
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     disabled={safeCurrentPage <= 1}
