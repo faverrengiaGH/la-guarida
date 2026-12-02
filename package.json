@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "test:security": "node --experimental-strip-types src/lib/security.test.ts"
+    "test:security": "node --experimental-strip-types src/lib/security.test.ts",
+    "test:a11y": "node --experimental-strip-types src/lib/a11y.test.ts"
   },
   "dependencies": {
     "next": "^15.2.0",
