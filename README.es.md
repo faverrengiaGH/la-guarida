@@ -96,7 +96,7 @@ En lugar de una plantilla genérica o tarjetas anidadas, La Guarida adopta una e
 ### Ciberseguridad (`src/lib/security.ts`, `src/lib/admin-auth.ts`)
 - **Validación Zero-Trust con Zod**: Limpieza de caracteres de control, límites de longitud y listas blancas estrictas en checkout, `localStorage` y mutaciones del admin.
 - **Enlaces WhatsApp Seguros**: Construidos únicamente mediante `URL` y `URLSearchParams`.
-- **Autenticación y Cabeceras HTTP**: Verificación de contraseña en tiempo constante (`crypto.scryptSync` + `crypto.timingSafeEqual`), cookies `HttpOnly; SameSite=Strict` firmadas con HMAC-SHA256, rate-limiting y cabeceras `CSP`, `X-Frame-Options: DENY` y `nosniff` en [next.config.ts](next.config.ts).
+- **Autenticación, Modo Demo y Cabeceras HTTP**: Verificación de contraseña en tiempo constante (`crypto.scryptSync` + `crypto.timingSafeEqual`), cookies `HttpOnly; SameSite=Strict` firmadas con HMAC-SHA256, rate-limiting, modo opcional `NEXT_PUBLIC_DEMO_MODE=true` (permite a reclutadores probar `/admin` en un sandbox local del navegador sin modificar SQLite) y cabeceras `CSP`, `X-Frame-Options: DENY` y `nosniff` en [next.config.ts](next.config.ts).
 
 ---
 

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createOrderInDb } from "@/lib/db";
+import { SITE_CONFIG } from "@/config/site";
+import { createOrderInDb, CreateOrderInputSchema } from "@/lib/db";
 
 // Lightweight per-IP rate limiter for public order capture (max 15 orders per 10 min)
 const orderRateMap = new Map<string, { count: number; resetAt: number }>();
@@ -39,6 +40,13 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    if (SITE_CONFIG.isDemoMode) {
+      CreateOrderInputSchema.parse(body);
+      return NextResponse.json(
+        { ok: true, demo: true, orderId: "demo-order" },
+        { status: 201 }
+      );
+    }
     const order = await createOrderInDb(body);
     return NextResponse.json({ ok: true, orderId: order.id }, { status: 201 });
   } catch (err) {

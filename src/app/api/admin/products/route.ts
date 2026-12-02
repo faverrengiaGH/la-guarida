@@ -17,10 +17,14 @@ async function readJsonBody(req: NextRequest): Promise<unknown> {
 }
 
 export async function GET() {
-  return withAdminAuth("No se pudo obtener el catálogo.", async () => {
-    const data = await getStorefrontCatalogData();
-    return NextResponse.json(data);
-  });
+  return withAdminAuth(
+    "No se pudo obtener el catálogo.",
+    async () => {
+      const data = await getStorefrontCatalogData();
+      return NextResponse.json(data);
+    },
+    { isMutation: false }
+  );
 }
 
 export async function POST(req: NextRequest) {

@@ -12,6 +12,7 @@ export interface HoursRow {
 
 export interface SiteConfig {
   readonly siteUrl: string;
+  readonly isDemoMode: boolean;
   readonly businessName: string;
   readonly tagline: string;
   readonly city: string;
@@ -49,6 +50,7 @@ export interface SiteConfig {
 
 export const SITE_CONFIG: SiteConfig = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://laguaridapetshop.com.ar").replace(/\/+$/, ""),
+  isDemoMode: process.env.NEXT_PUBLIC_DEMO_MODE === "true",
   businessName: "La Guarida",
   tagline: "Tienda de Mascotas y Delivery de Alimento Balanceado en Santa Fe Capital",
   city: "Santa Fe Capital",

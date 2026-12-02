@@ -17,21 +17,20 @@ import {
 import type { OrderRecord, OrderStatus } from "@/lib/db";
 import { LaGuaridaLogo, ProductIllustration } from "./LaGuaridaLogo";
 
-export function AdminLoginGate() {
+export function AdminLoginGate({ isDemoMode = false }: { isDemoMode?: boolean }) {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitAuth = async (payload: { password?: string; demo?: boolean }) => {
     setError("");
     setLoading(true);
     try {
       const res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify(payload),
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) {
@@ -44,6 +43,11 @@ export function AdminLoginGate() {
       setError("Error de conexión al verificar credenciales.");
       setLoading(false);
     }
+  };
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitAuth({ password });
   };
 
   return (
@@ -119,6 +123,22 @@ export function AdminLoginGate() {
             >
               {loading ? "Verificando..." : "Ingresar"}
             </button>
+
+            {isDemoMode && (
+              <div className="pt-3 border-t border-[#D8D0C1] space-y-2.5">
+                <p className="text-xs text-[#285854] font-semibold leading-relaxed">
+                  Modo Demo de Portafolio activo: podés explorar el panel admin sin contraseña. Los cambios viven solo en tu navegador y no modifican la tienda pública.
+                </p>
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void submitAuth({ demo: true })}
+                  className="w-full py-2.5 px-4 rounded-[6px] border border-[#528E88] bg-[#E4EFEF] text-[#285854] font-bold text-sm hover:bg-[#D5E7E7] cursor-pointer transition-colors"
+                >
+                  Entrar como Admin Demo
+                </button>
+              </div>
+            )}
           </form>
         </section>
       </main>
@@ -188,11 +208,13 @@ interface VariantDraft {
 function BrandPromotionCard({
   products,
   allBrands,
+  isDemoMode = false,
   onProductsUpdated,
   onError,
 }: {
   products: CatalogProduct[];
   allBrands: string[];
+  isDemoMode?: boolean;
   onProductsUpdated: (next: CatalogProduct[]) => void;
   onError: (msg: string) => void;
 }) {
@@ -221,6 +243,19 @@ function BrandPromotionCard({
   const applyBrandPromotion = async (brandTarget: string, discountNum: number) => {
     if (!Number.isFinite(discountNum) || discountNum < 0 || discountNum > 90) {
       onError("Ingresá un porcentaje de promoción entre 0% y 90%.");
+      return;
+    }
+
+    const cleanPct = Math.round(discountNum);
+    if (isDemoMode) {
+      onError("");
+      onProductsUpdated(
+        products.map((p) =>
+          brandTarget === "Todas" || p.brand === brandTarget
+            ? { ...p, discountPercent: cleanPct }
+            : p
+        )
+      );
       return;
     }
 
@@ -404,10 +439,12 @@ function formatOrderTimestamp(ts: number): string {
 
 function OrdersLogCard({
   orders,
+  isDemoMode = false,
   onOrdersUpdated,
   onError,
 }: {
   orders: OrderRecord[];
+  isDemoMode?: boolean;
   onOrdersUpdated: (next: OrderRecord[]) => void;
   onError: (msg: string) => void;
 }) {
@@ -445,6 +482,12 @@ function OrdersLogCard({
 
   const handleSetOrderStatus = async (orderId: string, nextStatus: OrderStatus) => {
     onError("");
+    if (isDemoMode) {
+      onOrdersUpdated(
+        orders.map((o) => (o.id === orderId ? { ...o, status: nextStatus } : o))
+      );
+      return;
+    }
     try {
       const res = await fetch("/api/admin/orders", {
         method: "PATCH",
@@ -468,6 +511,10 @@ function OrdersLogCard({
 
   const handleDeleteOrder = async (orderId: string) => {
     onError("");
+    if (isDemoMode) {
+      onOrdersUpdated(orders.filter((o) => o.id !== orderId));
+      return;
+    }
     try {
       const res = await fetch(
         `/api/admin/orders?id=${encodeURIComponent(orderId)}`,
@@ -692,11 +739,13 @@ export function AdminDashboard({
   initialCategories = PRODUCT_CATEGORIES,
   initialShowPrices,
   initialOrders = [],
+  isDemoMode = false,
 }: {
   initialProducts: CatalogProduct[];
   initialCategories?: readonly ProductCategory[];
   initialShowPrices: boolean;
   initialOrders?: OrderRecord[];
+  isDemoMode?: boolean;
 }) {
   const router = useRouter();
   const [products, setProducts] = useState<CatalogProduct[]>(initialProducts);
@@ -806,6 +855,15 @@ export function AdminDashboard({
     const trimmed = newCategoryName.trim();
     if (!trimmed) return;
 
+    if (isDemoMode) {
+      if (!categories.some((c) => c.toLowerCase() === trimmed.toLowerCase())) {
+        setCategories((prev) => [...prev, trimmed]);
+      }
+      setCategory(trimmed);
+      setNewCategoryName("");
+      return;
+    }
+
     setCreatingCategory(true);
     setErrorMessage("");
     try {
@@ -840,6 +898,16 @@ export function AdminDashboard({
     const count = products.filter((p) => p.category === catName).length;
     if (count > 0 && !forceDeleteProducts) {
       setConfirmDeleteCategory(catName);
+      return;
+    }
+
+    if (isDemoMode) {
+      setCategories((prev) => prev.filter((c) => c !== catName));
+      if (forceDeleteProducts) {
+        setProducts((prev) => prev.filter((p) => p.category !== catName));
+      }
+      setConfirmDeleteCategory(null);
+      if (inventoryCategoryFilter === catName) setInventoryCategoryFilter("Todas");
       return;
     }
 
@@ -902,6 +970,10 @@ export function AdminDashboard({
   const handleTogglePrices = async () => {
     const nextVal = !showPrices;
     setErrorMessage("");
+    if (isDemoMode) {
+      setShowPrices(nextVal);
+      return;
+    }
     try {
       const res = await fetch("/api/admin/settings", {
         method: "PATCH",
@@ -923,6 +995,26 @@ export function AdminDashboard({
     const pct = Number(bulkPercent);
     if (!Number.isFinite(pct) || pct === 0) {
       setErrorMessage("Ingresá un porcentaje válido distinto de 0 (ej: 10 o -5).");
+      return;
+    }
+
+    if (isDemoMode) {
+      setErrorMessage("");
+      const mult = 1 + pct / 100;
+      setProducts((prev) =>
+        prev.map((prod) =>
+          bulkBrand === "Todas" || prod.brand === bulkBrand
+            ? {
+                ...prod,
+                variants: prod.variants.map((v) => ({
+                  ...v,
+                  priceArs: Math.max(0, Math.round((v.priceArs * mult) / 50) * 50),
+                })) as [ProductWeightVariant, ...ProductWeightVariant[]],
+              }
+            : prod
+        )
+      );
+      setInlinePrices({});
       return;
     }
 
@@ -963,6 +1055,18 @@ export function AdminDashboard({
     overrides?: { isBestSeller?: boolean; discountPercent?: number }
   ) => {
     setErrorMessage("");
+    if (isDemoMode) {
+      const first = updatedVariants[0];
+      if (!first) return;
+      const nextProd: CatalogProduct = {
+        ...product,
+        isBestSeller: overrides?.isBestSeller ?? Boolean(product.isBestSeller),
+        discountPercent: overrides?.discountPercent ?? (product.discountPercent ?? 0),
+        variants: [first, ...updatedVariants.slice(1)],
+      };
+      setProducts((prev) => prev.map((p) => (p.id === product.id ? nextProd : p)));
+      return;
+    }
     try {
       const res = await fetch("/api/admin/products", {
         method: "POST",
@@ -1123,6 +1227,42 @@ export function AdminDashboard({
         Math.min(90, Math.round(Number(discountPercent) || 0))
       );
 
+      if (isDemoMode) {
+        const first = parsedVariants[0];
+        if (!first) {
+          setErrorMessage("Agregá al menos una presentación o peso.");
+          setSaving(false);
+          return;
+        }
+        const prodId = editingProductId ?? `demo-${Date.now()}`;
+        const demoProduct: CatalogProduct = {
+          id: prodId,
+          name: name.trim(),
+          brand: brand.trim(),
+          category,
+          animal,
+          dietaryNeeds,
+          description: description.trim(),
+          imageUrl: imageUrl.trim() || undefined,
+          isBestSeller,
+          discountPercent: parsedDiscount,
+          variants: [
+            { ...first, id: first.id ?? `${prodId}-v1` },
+            ...parsedVariants
+              .slice(1)
+              .map((v, idx) => ({ ...v, id: v.id ?? `${prodId}-v${idx + 2}` })),
+          ],
+        };
+        setProducts((prev) =>
+          editingProductId
+            ? prev.map((p) => (p.id === editingProductId ? demoProduct : p))
+            : [demoProduct, ...prev]
+        );
+        resetFormToCreate();
+        setSaving(false);
+        return;
+      }
+
       const res = await fetch("/api/admin/products", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1171,6 +1311,11 @@ export function AdminDashboard({
 
   const handleDeleteProduct = async (product: CatalogProduct) => {
     setErrorMessage("");
+    if (isDemoMode) {
+      setProducts((prev) => prev.filter((p) => p.id !== product.id));
+      if (editingProductId === product.id) resetFormToCreate();
+      return;
+    }
     try {
       const res = await fetch(
         `/api/admin/products?id=${encodeURIComponent(product.id)}`,
@@ -1233,6 +1378,14 @@ export function AdminDashboard({
         id="main-content"
         className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 scroll-mt-20"
       >
+        {isDemoMode && (
+          <div
+            role="note"
+            className="bg-[#FFF6D6] border border-[#D4B24C] text-[#5E4300] px-4 py-3 rounded-[10px] text-xs sm:text-sm font-semibold leading-relaxed"
+          >
+            <strong>Modo Demo de Portafolio:</strong> podés probar todas las funciones del panel libremente (precios, stock, promociones, categorías y pedidos). Los cambios son locales a tu navegador y no alteran la tienda pública.
+          </div>
+        )}
         {errorMessage && (
           <div
             role="alert"
@@ -2208,6 +2361,7 @@ export function AdminDashboard({
             <BrandPromotionCard
               products={products}
               allBrands={allBrands}
+              isDemoMode={isDemoMode}
               onProductsUpdated={(next) => setProducts(next)}
               onError={(msg) => setErrorMessage(msg)}
             />
@@ -2217,6 +2371,7 @@ export function AdminDashboard({
         {/* Confirmed Orders Log Section */}
         <OrdersLogCard
           orders={orders}
+          isDemoMode={isDemoMode}
           onOrdersUpdated={(next) => setOrders(next)}
           onError={(msg) => setErrorMessage(msg)}
         />

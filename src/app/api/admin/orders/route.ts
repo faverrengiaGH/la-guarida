@@ -7,10 +7,14 @@ import {
 } from "@/lib/db";
 
 export async function GET() {
-  return withAdminAuth("No se pudo obtener el registro de pedidos.", async () => {
-    const orders = await getOrdersFromDb();
-    return NextResponse.json({ ok: true, orders });
-  });
+  return withAdminAuth(
+    "No se pudo obtener el registro de pedidos.",
+    async () => {
+      const orders = await getOrdersFromDb();
+      return NextResponse.json({ ok: true, orders });
+    },
+    { isMutation: false }
+  );
 }
 
 export async function PATCH(req: NextRequest) {

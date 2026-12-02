@@ -96,7 +96,7 @@ Instead of a generic SaaS grid or nested card-in-card clutter, La Guarida uses a
 ### Cybersecurity (`src/lib/security.ts`, `src/lib/admin-auth.ts`)
 - **Zero-Trust Zod Validation**: Sanitizes control characters, caps field lengths, and enforces allowlists across checkout inputs, `localStorage` cart/customer payloads, and admin mutations.
 - **Tamper-Proof WhatsApp Links**: Built exclusively via `URL` + `URLSearchParams`.
-- **Auth & Headers**: `crypto.scryptSync` + `crypto.timingSafeEqual` password check, HMAC-SHA256 `HttpOnly; SameSite=Strict` session cookie, login & order rate limiters, and strict CSP / `X-Frame-Options: DENY` / `nosniff` headers in [next.config.ts](next.config.ts).
+- **Auth, Demo Sandbox & Headers**: `crypto.scryptSync` + `crypto.timingSafeEqual` password check, HMAC-SHA256 `HttpOnly; SameSite=Strict` session cookie, login & order rate limiters, optional `NEXT_PUBLIC_DEMO_MODE=true` read-only server guard (lets portfolio visitors test `/admin` in a browser-local sandbox without mutating SQLite), and strict CSP / `X-Frame-Options: DENY` / `nosniff` headers in [next.config.ts](next.config.ts).
 
 ---
 

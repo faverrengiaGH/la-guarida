@@ -167,12 +167,22 @@ export async function isServerAdminAuthenticated(): Promise<boolean> {
  */
 export async function withAdminAuth(
   fallbackError: string,
-  handler: () => Promise<Response>
+  handler: () => Promise<Response>,
+  options?: { isMutation?: boolean }
 ): Promise<Response> {
   if (!(await isServerAdminAuthenticated())) {
     return Response.json(
       { error: "No autorizado. Iniciá sesión como administrador." },
       { status: 401 }
+    );
+  }
+  if (options?.isMutation !== false && process.env.NEXT_PUBLIC_DEMO_MODE === "true") {
+    return Response.json(
+      {
+        error:
+          "Modo Demo de Portafolio: las escrituras en el servidor están deshabilitadas para proteger el catálogo público.",
+      },
+      { status: 403 }
     );
   }
   try {

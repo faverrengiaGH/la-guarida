@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { SITE_CONFIG } from "@/config/site";
 import {
   ADMIN_COOKIE_NAME,
   checkLoginRateLimit,
@@ -12,16 +13,6 @@ export async function POST(req: NextRequest) {
   const clientIp =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local-client";
 
-  const rateLimit = checkLoginRateLimit(clientIp);
-  if (!rateLimit.allowed) {
-    return NextResponse.json(
-      {
-        error: `Demasiados intentos fallidos. Esperá ${rateLimit.retryAfterSeconds} segundos antes de volver a intentar.`,
-      },
-      { status: 429 }
-    );
-  }
-
   let body: unknown;
   try {
     body = await req.json();
@@ -29,21 +20,38 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Solicitud inválida." }, { status: 400 });
   }
 
-  const password =
-    typeof (body as { password?: unknown })?.password === "string"
-      ? (body as { password: string }).password
-      : "";
+  const wantsDemoLogin =
+    SITE_CONFIG.isDemoMode &&
+    Boolean((body as { demo?: unknown })?.demo === true);
 
-  const isValid = verifyAdminPasswordConstantTime(password);
-  if (!isValid) {
-    recordFailedLoginAttempt(clientIp);
-    return NextResponse.json(
-      { error: "Contraseña de administrador incorrecta." },
-      { status: 401 }
-    );
+  if (!wantsDemoLogin) {
+    const rateLimit = checkLoginRateLimit(clientIp);
+    if (!rateLimit.allowed) {
+      return NextResponse.json(
+        {
+          error: `Demasiados intentos fallidos. Esperá ${rateLimit.retryAfterSeconds} segundos antes de volver a intentar.`,
+        },
+        { status: 429 }
+      );
+    }
+
+    const password =
+      typeof (body as { password?: unknown })?.password === "string"
+        ? (body as { password: string }).password
+        : "";
+
+    const isValid = verifyAdminPasswordConstantTime(password);
+    if (!isValid) {
+      recordFailedLoginAttempt(clientIp);
+      return NextResponse.json(
+        { error: "Contraseña de administrador incorrecta." },
+        { status: 401 }
+      );
+    }
+
+    clearLoginAttempts(clientIp);
   }
 
-  clearLoginAttempts(clientIp);
   const { token, expiresAt } = createAdminSessionToken();
 
   const res = NextResponse.json({ ok: true, expiresAt });
