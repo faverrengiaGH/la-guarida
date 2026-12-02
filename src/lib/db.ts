@@ -14,7 +14,6 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
 import {
   CATALOG_PRODUCTS,
@@ -188,7 +187,18 @@ export type AdminProductInput = z.infer<typeof AdminProductInputSchema>;
 
 type SqlParam = string | number | null;
 
-let localDbInstance: DatabaseSync | null = null;
+interface SqliteStatement {
+  all: (...args: SqlParam[]) => unknown[];
+  run: (...args: SqlParam[]) => unknown;
+}
+
+interface SqliteDb {
+  exec: (sql: string) => void;
+  prepare: (sql: string) => SqliteStatement;
+}
+
+let localDbInstance: SqliteDb | null = null;
+let localSqliteUnavailable = false;
 let initialized = false;
 
 function getTursoConfig(): { httpUrl: string; authToken: string } | null {
@@ -199,17 +209,84 @@ function getTursoConfig(): { httpUrl: string; authToken: string } | null {
   return { httpUrl, authToken };
 }
 
-function getLocalDb(): DatabaseSync {
-  if (!localDbInstance) {
+async function getLocalDb(): Promise<SqliteDb | null> {
+  if (localSqliteUnavailable) return null;
+  if (localDbInstance) return localDbInstance;
+  try {
     const dataDir = path.join(process.cwd(), "data");
     if (!fs.existsSync(dataDir)) {
       fs.mkdirSync(dataDir, { recursive: true });
     }
+    const { DatabaseSync } = await import("node:sqlite");
     const dbPath = path.join(dataDir, "laguarida.sqlite");
-    localDbInstance = new DatabaseSync(dbPath);
-    localDbInstance.exec("PRAGMA journal_mode = WAL;");
+    const db = new DatabaseSync(dbPath) as unknown as SqliteDb;
+    db.exec("PRAGMA journal_mode = WAL;");
+    localDbInstance = db;
+    return localDbInstance;
+  } catch {
+    // Vercel serverless (/var/task is read-only, or Node runtime lacks unflagged node:sqlite)
+    localSqliteUnavailable = true;
+    return null;
   }
-  return localDbInstance;
+}
+
+function getSeedCatalogFallback(): {
+  products: CatalogProduct[];
+  categories: ProductCategory[];
+  showPrices: boolean;
+} {
+  const products = CATALOG_PRODUCTS.map((p) => {
+    if (p.id === "excellent-perro-adulto-mediano") {
+      return { ...p, isBestSeller: true, discountPercent: 10 };
+    }
+    return { ...p };
+  });
+  return {
+    products,
+    categories: [...PRODUCT_CATEGORIES],
+    showPrices: SITE_CONFIG.showPrices,
+  };
+}
+
+function getSeedOrdersFallback(): OrderRecord[] {
+  const sampleTime = Date.now() - 25 * 60 * 1000;
+  return [
+    {
+      id: `ped-${sampleTime}-demo`,
+      createdAt: sampleTime,
+      status: "pendiente",
+      deliveryMode: "delivery",
+      customerName: "Mariana Sosa (Pedido de Ejemplo)",
+      customerPhone: "342 514-8820",
+      customerAddress: "Bv. Gálvez 1650, Depto 3B (Candioti Sur)",
+      customerNotes: "Entregar después de las 17.30 hs, tocar timbre 3B",
+      items: [
+        {
+          productId: "excellent-gato-adulto-pollo",
+          variantId: "exc-cat-ad-3kg",
+          productName: "Excellent Gato Adulto Pollo y Arroz",
+          weightLabel: "3 kg",
+          quantity: 1,
+          unitPriceArs: 18500,
+          discountPercent: 0,
+          lineSubtotalArs: 18500,
+        },
+        {
+          productId: "piedritas-sanitarias-aglutinantes",
+          variantId: "pied-10kg",
+          productName: "Piedritas Sanitarias Bentonita Aglutinante Premium",
+          weightLabel: "10 kg",
+          quantity: 2,
+          unitPriceArs: 14900,
+          discountPercent: 0,
+          lineSubtotalArs: 29800,
+        },
+      ],
+      totalUnits: 3,
+      totalArs: 48300,
+      pricesShown: true,
+    },
+  ];
 }
 
 async function executeQuery<T extends Record<string, unknown>>(
@@ -275,7 +352,10 @@ async function executeQuery<T extends Record<string, unknown>>(
   }
 
   // Local Node.js built-in SQLite (`node:sqlite`)
-  const db = getLocalDb();
+  const db = await getLocalDb();
+  if (!db) {
+    throw new Error("LOCAL_SQLITE_UNAVAILABLE");
+  }
   const stmt = db.prepare(sql);
   const trimmed = sql.trim().toUpperCase();
   if (trimmed.startsWith("SELECT")) {
@@ -283,6 +363,12 @@ async function executeQuery<T extends Record<string, unknown>>(
   }
   stmt.run(...params);
   return [];
+}
+
+async function isDatabaseAvailable(): Promise<boolean> {
+  if (getTursoConfig()) return true;
+  if (SITE_CONFIG.isDemoMode || process.env.VERCEL === "1") return false;
+  return (await getLocalDb()) !== null;
 }
 
 async function ensureSchemaAndSeed(): Promise<void> {
@@ -583,6 +669,10 @@ export async function getStorefrontCatalogData(): Promise<{
   categories: ProductCategory[];
   showPrices: boolean;
 }> {
+  if (!(await isDatabaseAvailable())) {
+    return getSeedCatalogFallback();
+  }
+
   await ensureSchemaAndSeed();
 
   const rows = await executeQuery<ProductRow>(
@@ -1044,6 +1134,10 @@ export async function createOrderInDb(rawInput: unknown): Promise<OrderRecord> {
 }
 
 export async function getOrdersFromDb(): Promise<OrderRecord[]> {
+  if (!(await isDatabaseAvailable())) {
+    return getSeedOrdersFallback();
+  }
+
   await ensureSchemaAndSeed();
 
   const rows = await executeQuery<OrderRow>(
