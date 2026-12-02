@@ -1625,7 +1625,7 @@ export function Storefront({
                           : "bg-[#F6F2E8] text-[#26211D] border-[#B8B0A2] font-semibold hover:bg-[#EFEAE0]"
                       }`}
                     >
-                      Retiro por Av. Rivadavia 2850
+                      Retiro por el local ({SITE_CONFIG.streetAddress})
                     </button>
                   </div>
 

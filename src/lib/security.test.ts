@@ -114,7 +114,7 @@ assert.equal(AdminCategoryNameSchema.safeParse("Camas y Cuchas").success, true);
 assert.equal(AdminCategoryNameSchema.safeParse("Todo").success, false);
 assert.equal(AdminCategoryNameSchema.safeParse("Juguetes'; DROP TABLE categories;--").success, false);
 
-// 11. Pickup mode ("Retiro por Av. Rivadavia 2850") passes without requiring a home street address,
+// 11. Pickup mode ("Retiro por el local") passes without requiring a home street address,
 //     and parseStoredCustomerSafely rejects XSS payloads while preserving valid repeat-customer profiles.
 const pickupCustomer = CustomerDeliverySchema.safeParse({
   deliveryMode: "pickup",
@@ -131,9 +131,9 @@ const pickupWa = buildSafeWhatsAppOrderUrl({
   showPrices: true,
 });
 assert.equal(
-  pickupWa.messagePreview.includes("Retiro por el local (Av. Rivadavia 2850, Santa Fe)"),
+  pickupWa.messagePreview.includes("Retiro por el local (Santa Fe Capital)"),
   true,
-  "Pickup WhatsApp message must specify store pickup at Av. Rivadavia 2850"
+  "Pickup WhatsApp message must specify store pickup in Santa Fe Capital"
 );
 assert.equal(
   parseStoredCustomerSafely(JSON.stringify({ fullName: "<script>", phone: "3425000000" })),

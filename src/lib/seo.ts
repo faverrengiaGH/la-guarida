@@ -24,7 +24,7 @@ export const LOCAL_SEO_FAQS: readonly FaqEntry[] = [
   {
     question: "¿Hacen envíos a domicilio (delivery) de alimento para perros y gatos en Santa Fe Capital?",
     answer:
-      "Sí. En La Guarida realizamos delivery y envíos a domicilio de alimento balanceado, sobres húmedos, piedritas sanitarias y accesorios para perros y gatos en toda la ciudad de Santa Fe Capital (Centro, Candioti Norte y Sur, Recoleta, Guadalupe, Constituyentes, Mayoraz, Sargento Cabral, Fomento 9 de Julio, Sur y barrios aledaños). También podés retirar sin cargo por nuestro local en Av. Rivadavia 2850.",
+      "Sí. En La Guarida realizamos delivery y envíos a domicilio de alimento balanceado, sobres húmedos, piedritas sanitarias y accesorios para perros y gatos en toda la ciudad de Santa Fe Capital (Centro, Candioti Norte y Sur, Recoleta, Guadalupe, Constituyentes, Mayoraz, Sargento Cabral, Fomento 9 de Julio, Sur y barrios aledaños). También podés retirar sin cargo por nuestro local en Santa Fe.",
   },
   {
     question: "¿Cómo pido alimento para mi mascota por WhatsApp en La Guarida?",
@@ -348,7 +348,7 @@ export function buildLlmsTxtContent(
     `- **Categorías activas**: ${nonEmptyCategories.join(", ")}.`,
     "",
     "## Enlaces Principales",
-    `- [Inicio, Ubicación y Preguntas Frecuentes](${SITE_CONFIG.siteUrl}/): Información del local en Av. Rivadavia 2850, mapa interactivo, horarios y zonas de delivery en Santa Fe.`,
+    `- [Inicio, Ubicación y Preguntas Frecuentes](${SITE_CONFIG.siteUrl}/): Información del local en ${SITE_CONFIG.streetAddress}, mapa interactivo, horarios y zonas de delivery en Santa Fe.`,
     `- [Catálogo Online y Armado de Pedido por WhatsApp](${SITE_CONFIG.siteUrl}/tienda): Comparador de precios por bolsa y precio por kilo ($/kg) con filtro por mascota, tamaño y dieta especial.`,
     ...nonEmptyCategories.map(
       (cat) =>

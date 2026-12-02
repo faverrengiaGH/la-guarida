@@ -2,7 +2,7 @@
 
 [English](./README.md) | **Español** · **Demo en Vivo:** https://la-guarida-one.vercel.app/ *(sandbox `/admin` en modo lectura habilitado)*
 
-Catálogo digital, armador de pedidos por WhatsApp y panel de administración con SQLite para **La Guarida — Tienda de Mascotas** (`Av. Rivadavia 2850, Santa Fe Capital, Argentina`).
+Catálogo digital, armador de pedidos por WhatsApp y panel de administración con SQLite para **La Guarida — Tienda de Mascotas** (`Santa Fe Capital, Argentina` — la versión pública de portafolio usa dirección y teléfono de ejemplo).
 
 Diseñado y construido con una estética editorial inspirada en **libros de texto japoneses (*Kyōkasho*)**, accesibilidad **WCAG 2.2 AA+**, validación **Zero-Trust (OWASP ASVS 5.0)** y optimización para **SEO tradicional y buscadores con IA (GEO)**.
 
@@ -27,7 +27,7 @@ Diseñado y construido con una estética editorial inspirada en **libros de text
 **Estado actual:** **Funcionalidades completas (Pre-lanzamiento / Staging)**. Toda la tienda, persistencia SQLite/Turso, panel de administración, seguridad, accesibilidad y SEO/GEO están implementados y verificados (`npm run lint`, `test:security`, `test:a11y` y `next build` pasan sin errores).
 
 **Tareas pendientes fuera del código antes de salir a producción:**
-- [ ] Reemplazar el número de celular placeholder de WhatsApp en `src/config/site.ts` por la línea móvil definitiva del local (el teléfono fijo `0342 500-0000` y los horarios de Google Business ya están cargados).
+- [ ] Reemplazar el teléfono y dirección de ejemplo en `src/config/site.ts` por los datos definitivos del local en el repositorio privado de producción.
 - [ ] Cargar la lista completa de precios actuales y fotos del inventario desde `/admin`.
 - [ ] Desplegar en Vercel con las variables de producción (`ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `TURSO_DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`) y enviar `/sitemap.xml` a Google Search Console y Bing Webmaster Tools (indexación para ChatGPT Search).
 
@@ -38,7 +38,7 @@ Diseñado y construido con una estética editorial inspirada en **libros de text
 Los pet shops locales suelen perder ventas móviles por depender únicamente de mensajes sueltos en redes sociales o usar carritos complejos que obligan al cliente a registrarse antes de ver precios por kilo. Al mismo tiempo, las listas de precios de proveedores cambian con frecuencia y requieren ajustes masivos rápidos o modos temporales de *"consultar precio por WhatsApp"*.
 
 **La Guarida** resuelve ambos frentes:
-- **Clientes (`/`, `/tienda`)**: Filtran por categoría, mascota (*Perro*, *Gato*, *Ambos*), peso/tamaño (`1 kg`–`20 kg`), marca y dieta veterinaria (*Renal*, *Urinario*, *Senior*, *Hipoalergénico*), comparan el **precio por kilo (`$/kg`)** calculado automáticamente, cambian tamaños dentro del carrito, eligen **Envío a domicilio** o **Retiro por Av. Rivadavia 2850**, y envían el pedido armado por WhatsApp sin crear cuenta.
+- **Clientes (`/`, `/tienda`)**: Filtran por categoría, mascota (*Perro*, *Gato*, *Ambos*), peso/tamaño (`1 kg`–`20 kg`), marca y dieta veterinaria (*Renal*, *Urinario*, *Senior*, *Hipoalergénico*), comparan el **precio por kilo (`$/kg`)** calculado automáticamente, cambian tamaños dentro del carrito, eligen **Envío a domicilio** o **Retiro por el local**, y envían el pedido armado por WhatsApp sin crear cuenta.
 - **Dueño del Local (`/admin`)**: Gestiona productos y categorías dinámicas, sube fotos comprimidas a WebP, actualiza precios y stock en línea, aplica aumentos o promociones `% OFF` masivas por marca, activa/oculta precios globalmente y consulta el **Registro de Pedidos Confirmados** en SQLite.
 
 ---

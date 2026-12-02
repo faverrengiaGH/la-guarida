@@ -62,7 +62,7 @@ export const SITE_CONFIG: SiteConfig = {
     latitude: -31.6420,
     longitude: -60.7020,
   },
-  // Placeholder WhatsApp number until mobile line is confirmed; fixed phone from Google Business is 0342 500-0000
+  // Non-functioning demo phone & WhatsApp number for the public GitHub showcase
   whatsappNumber: "5493425000000",
   whatsappDisplay: "0342 500-0000",
   phoneDisplay: "0342 500-0000",

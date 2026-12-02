@@ -123,7 +123,7 @@ export default async function LandingPage() {
                 className="w-44 h-36 sm:w-56 sm:h-44 object-contain select-none"
               />
               <p className="text-sm font-medium text-[#635A52] mt-3 text-center">
-                Av. Rivadavia 2850, Santa Fe · Envíos a domicilio
+                {SITE_CONFIG.streetAddress}, Santa Fe · Envíos a domicilio
               </p>
             </div>
           </div>
@@ -263,10 +263,10 @@ export default async function LandingPage() {
               </div>
             </div>
 
-            {/* Right Column: Interactive Google Map of Av. Rivadavia 2850, S3000 Santa Fe */}
+            {/* Right Column: Interactive Google Map of Santa Fe Capital */}
             <div className="lg:col-span-7 min-h-[260px] sm:min-h-[320px] rounded-[10px] border border-[#B8B0A2] overflow-hidden bg-[#EFEAE0] flex flex-col">
               <iframe
-                title="Mapa de ubicación de La Guarida en Av. Rivadavia 2850, Santa Fe Capital"
+                title={`Mapa de ubicación de La Guarida en ${SITE_CONFIG.streetAddress}, Santa Fe Capital`}
                 src={SITE_CONFIG.googleMapsEmbedUrl}
                 className="w-full flex-1 min-h-[260px] sm:min-h-[320px] border-0"
                 loading="lazy"
@@ -290,7 +290,7 @@ export default async function LandingPage() {
               Preguntas frecuentes sobre envíos y pedidos en Santa Fe
             </h2>
             <span className="text-sm font-semibold text-[#285854]">
-              Delivery en Santa Fe Capital y retiro en Av. Rivadavia 2850
+              Delivery en Santa Fe Capital y retiro en el local
             </span>
           </div>
 

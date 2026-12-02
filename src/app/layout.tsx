@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.businessName} Santa Fe`,
   },
   description:
-    "Delivery y envíos a domicilio de alimento balanceado para perros y gatos en Santa Fe Capital (Av. Rivadavia 2850). Royal Canin, Pro Plan, Excellent, dietas especiales (renal, urinario, senior), piedritas sanitarias y accesorios. Armá tu pedido online por WhatsApp sin crear cuenta.",
+    "Delivery y envíos a domicilio de alimento balanceado para perros y gatos en Santa Fe Capital. Royal Canin, Pro Plan, Excellent, dietas especiales (renal, urinario, senior), piedritas sanitarias y accesorios. Armá tu pedido online por WhatsApp sin crear cuenta.",
   applicationName: SITE_CONFIG.businessName,
   alternates: {
     canonical: "/",
@@ -47,7 +47,6 @@ export const metadata: Metadata = {
     "Alimento renal urinario perros gatos Santa Fe",
     "Piedritas sanitarias gatos Santa Fe",
     "La Guarida Santa Fe",
-    "La Guarida Av. Rivadavia 2850",
   ],
   openGraph: {
     type: "website",
@@ -56,7 +55,7 @@ export const metadata: Metadata = {
     siteName: `${SITE_CONFIG.businessName} — Pet Shop Santa Fe`,
     title: `${SITE_CONFIG.businessName} — Delivery de Alimento para Mascotas en Santa Fe Capital`,
     description:
-      "Alimento balanceado para perros y gatos en bolsas de 1 a 20 kg, dietas veterinarias, piedritas sanitarias y accesorios con envío a domicilio en Santa Fe Capital o retiro en Av. Rivadavia 2850.",
+      "Alimento balanceado para perros y gatos en bolsas de 1 a 20 kg, dietas veterinarias, piedritas sanitarias y accesorios con envío a domicilio en Santa Fe Capital o retiro en el local.",
   },
   twitter: {
     card: "summary_large_image",

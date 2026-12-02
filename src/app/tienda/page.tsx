@@ -38,7 +38,7 @@ export async function generateMetadata({
     : "Catálogo Online y Delivery de Alimento para Mascotas en Santa Fe";
 
   const description = isSpecific
-    ? `Comprá ${validCategory.toLowerCase()} para tu mascota en Santa Fe Capital con envío a domicilio o retiro en Av. Rivadavia 2850. Compará tamaños, precios y pedí directo por WhatsApp en La Guarida.`
+    ? `Comprá ${validCategory.toLowerCase()} para tu mascota en Santa Fe Capital con envío a domicilio o retiro en ${SITE_CONFIG.streetAddress}. Compará tamaños, precios y pedí directo por WhatsApp en La Guarida.`
     : `Catálogo actualizado con ${products.length} productos para perros y gatos en Santa Fe Capital: bolsas de alimento balanceado de 1 a 20 kg (precio por kilo), dietas renales y urinarias, piedritas sanitarias y accesorios con delivery por WhatsApp.`;
 
   const canonicalPath = isSpecific

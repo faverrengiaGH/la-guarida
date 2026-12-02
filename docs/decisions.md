@@ -33,9 +33,9 @@ This log documents the key product, design-system, accessibility, and cybersecur
 ---
 
 ## ADR-004: Non-Blocking Confirmed Orders Log & Delivery/Pickup Toggle
-- **Context**: While WhatsApp is the primary communication channel, customers occasionally close the WhatsApp tab before hitting send, or choose store pickup (`Av. Rivadavia 2850`) instead of home delivery.
+- **Context**: While WhatsApp is the primary communication channel, customers occasionally close the WhatsApp tab before hitting send, or choose store pickup instead of home delivery.
 - **Decision**:
-  1. Add an `"Envío a domicilio"` vs. `"Retiro por Av. Rivadavia 2850"` toggle in the Cart Drawer and persist validated repeat-customer details in `localStorage`.
+  1. Add an `"Envío a domicilio"` vs. `"Retiro por el local"` toggle in the Cart Drawer and persist validated repeat-customer details in `localStorage`.
   2. Open the WhatsApp URL synchronously on submit (preventing mobile popup blockers) while firing a non-blocking `POST /api/orders` (`keepalive: true`) that computes and stores an immutable price/item snapshot in SQLite (`orders` table) for `/admin`.
 
 ---

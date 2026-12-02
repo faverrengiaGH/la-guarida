@@ -283,7 +283,7 @@ export function buildSafeWhatsAppOrderUrl(params: {
 
   lines.push("");
   if (validCustomer.deliveryMode === "pickup") {
-    lines.push("Modalidad de entrega: Retiro por el local (Av. Rivadavia 2850, Santa Fe)");
+    lines.push("Modalidad de entrega: Retiro por el local (Santa Fe Capital)");
     lines.push(`Nombre: ${validCustomer.fullName}`);
     lines.push(`Teléfono: ${validCustomer.phone}`);
   } else {

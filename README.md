@@ -2,7 +2,7 @@
 
 **English** | [Español](./README.es.md) · **Live Demo:** https://la-guarida-one.vercel.app/ *(public read-only `/admin` sandbox enabled)*
 
-A design-engineered, local-first e-commerce catalog, WhatsApp order builder, and protected SQLite back-office for **La Guarida — Tienda de Mascotas** (`Av. Rivadavia 2850, Santa Fe Capital, Argentina`).
+A design-engineered, local-first e-commerce catalog, WhatsApp order builder, and protected SQLite back-office for **La Guarida — Tienda de Mascotas** (`Santa Fe Capital, Argentina` — public showcase uses demo address & phone data).
 
 Built around a **Japanese Language Textbook (*Kyōkasho*)** visual system, **WCAG 2.2 AA+** accessibility, **zero-trust OWASP ASVS 5.0** validation, and **SEO + AI Search (GEO)** discoverability.
 
@@ -27,7 +27,7 @@ Built around a **Japanese Language Textbook (*Kyōkasho*)** visual system, **WCA
 **Current Status:** **Feature-Complete (Pre-Launch / Staging)**. All storefront, SQLite/Turso persistence, admin back-office, security, accessibility, and SEO/GEO features are implemented and verified locally (`npm run lint`, `test:security`, `test:a11y`, and `next build` all pass).
 
 **Remaining Off-Site Launch Tasks:**
-- [ ] Replace the placeholder WhatsApp mobile number in `src/config/site.ts` with the store's dedicated mobile line (fixed landline `0342 500-0000` and Google Business hours are already live).
+- [ ] Replace the demo phone/WhatsApp number and placeholder address in `src/config/site.ts` with the store's live production contact info (kept private in the production deployment).
 - [ ] Load the shop's full supplier price list and custom product photos via `/admin`.
 - [ ] Deploy to Vercel with production `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `TURSO_DATABASE_URL`, and `NEXT_PUBLIC_SITE_URL`, then submit `/sitemap.xml` to Google Search Console and Bing Webmaster Tools (for ChatGPT Search indexing).
 
@@ -38,7 +38,7 @@ Built around a **Japanese Language Textbook (*Kyōkasho*)** visual system, **WCA
 Local pet shops in Argentina often lose mobile customers to slow social-media DMs or bloated e-commerce checkouts that force account creation before showing bag weights or prices. Meanwhile, fluctuating supplier price lists require frequent bulk price updates or temporary *"consult price via WhatsApp"* modes.
 
 **La Guarida** solves both sides:
-- **Customers (`/`, `/tienda`)**: Browse by product type, pet (*Perro*, *Gato*, *Ambos*), package weight (`1 kg`–`20 kg`), brand, and veterinary diet (*Renal*, *Urinario*, *Senior*, *Hipoalergénico*), compare automatic **price-per-kilo (`$/kg`)**, switch bag sizes inside the cart drawer, choose **Home Delivery** or **Store Pickup (`Av. Rivadavia 2850`)**, and send a formatted WhatsApp order without creating an account.
+- **Customers (`/`, `/tienda`)**: Browse by product type, pet (*Perro*, *Gato*, *Ambos*), package weight (`1 kg`–`20 kg`), brand, and veterinary diet (*Renal*, *Urinario*, *Senior*, *Hipoalergénico*), compare automatic **price-per-kilo (`$/kg`)**, switch bag sizes inside the cart drawer, choose **Home Delivery** or **Store Pickup**, and send a formatted WhatsApp order without creating an account.
 - **Store Owner (`/admin`)**: Manage inventory, upload/compress WebP product photos, toggle stock per bag size, apply bulk brand percentage price adjustments or `% OFF` promotions, toggle global price visibility, manage dynamic categories, and track confirmed orders in SQLite.
 
 ---

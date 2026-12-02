@@ -649,7 +649,7 @@ function OrdersLogCard({
                     <div className="text-xs text-[#26211D]">
                       {order.deliveryMode === "pickup" ? (
                         <strong className="text-[#285854]">
-                          Retiro por el local (Av. Rivadavia 2850)
+                          Retiro por el local (Santa Fe Capital)
                         </strong>
                       ) : (
                         <span>

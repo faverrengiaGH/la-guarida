@@ -17,7 +17,7 @@ Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS v4 + Zod + Dual-M
 
 ## Product Purpose
 
-Establish a fast, accessible, and trustworthy online catalog for **La Guarida — Tienda de Mascotas** that lets local customers browse products by category, animal, brand, size, and specialized dietary need, build an itemized shopping list with specific package weights, choose home delivery or store pickup (`Av. Rivadavia 2850`), and submit their order directly through a pre-filled WhatsApp message—while logging confirmed orders in SQLite for the shop owner.
+Establish a fast, accessible, and trustworthy online catalog for **La Guarida — Tienda de Mascotas** that lets local customers browse products by category, animal, brand, size, and specialized dietary need, build an itemized shopping list with specific package weights, choose home delivery or store pickup, and submit their order directly through a pre-filled WhatsApp message—while logging confirmed orders in SQLite for the shop owner.
 
 ## Positioning
 
@@ -38,7 +38,7 @@ A zero-friction, neighborhood-first digital catalog tailored to Santa Fe pet own
   - `Piedritas` and `Rascadores` are scoped to `Gato`; all other categories support `Gato`, `Perro`, and `Ambos`.
 - **Configurable Price Display (`showPrices: boolean`)**: Stored in SQLite `site_settings`; toggles prices and estimated cart subtotals on/off across the entire storefront (switching sort to A–Z when hidden).
 - **Unconfirmed Business Placeholders (Must Remain Configurable in `src/config/site.ts`)**:
-  - Official WhatsApp mobile number (`whatsappNumber`, currently placeholder while landline `0342 500-0000` is confirmed).
+  - Official WhatsApp mobile number & production store phone/address (public showcase uses demo placeholders `0342 500-0000` and `Av. Rivadavia 2850, S3000 Santa Fe`).
   - Final store inventory and supplier prices (managed via `/admin`).
 - **Security Constraints**:
   - Zero raw string concatenation for URLs; all WhatsApp deep links use `URL` and `URLSearchParams`.
@@ -49,9 +49,9 @@ A zero-friction, neighborhood-first digital catalog tailored to Santa Fe pet own
 ## Brand Commitments
 
 - **Name**: La Guarida — Tienda de Mascotas (Santa Fe Capital, Argentina).
-- **Physical Address**: Av. Rivadavia 2850, S3000 Santa Fe (`https://www.google.com/maps?q=Santa+Fe+Capital,+Argentina`).
-- **Official Opening Hours (Google Business)**: Lunes a Viernes de 9:00 a 12:30 y 17:00 a 19:30 hs · Sábados de 9:30 a 13:00 hs · Domingos cerrado.
-- **Official Store Phone (Google Business)**: `0342 500-0000`.
+- **Physical Address (Demo Showcase)**: Av. Rivadavia 2850, S3000 Santa Fe.
+- **Official Opening Hours**: Lunes a Viernes de 9:00 a 12:30 y 17:00 a 19:30 hs · Sábados de 9:30 a 13:00 hs · Domingos cerrado.
+- **Store Phone (Demo Showcase)**: `0342 500-0000`.
 - **Language & Voice**: Natural Argentine Spanish (*voseo*: *"Armá tu pedido"*, *"Elegí el peso"*, *"Te lo enviamos en Santa Fe"*). Friendly, helpful, direct, never corporate or robotic.
 - **Visual Assets**:
   - Official brand logo mark featuring the doghouse/den arch (*guarida*) with a negative-space paw and bone.
