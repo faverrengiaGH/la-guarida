@@ -1,59 +1,116 @@
 # La Guarida — Tienda de Mascotas (Santa Fe Capital)
 
-A Design-Engineered digital catalog and WhatsApp order builder for **La Guarida Tienda de Mascotas** in Santa Fe Capital, Argentina. Built with a **Japanese Language Textbook (*Kyōkasho*)** editorial design system, native HTML accessibility primitives, and zero-trust client security validation.
+**English** | [Español](./README.es.md)
+
+A design-engineered, local-first e-commerce catalog, WhatsApp order builder, and protected SQLite back-office for **La Guarida — Tienda de Mascotas** (`Av. Rivadavia 2850, Santa Fe Capital, Argentina`).
+
+Built around a **Japanese Language Textbook (*Kyōkasho*)** visual system, **WCAG 2.2 AA+** accessibility, **zero-trust OWASP ASVS 5.0** validation, and **SEO + AI Search (GEO)** discoverability.
 
 ---
 
-## 1. Visual Direction & Design System (`DESIGN.md`)
-
-Instead of a generic SaaS template or nested card-in-card layout, La Guarida follows an **Open Textbook Ledger** aesthetic inspired by Japanese language textbooks (*Genki*, *Marugoto*) and **Irasutoya** spot illustrations:
-
-- **3-Tier Color Token Architecture (Palette B1)**:
-  - **Surfaces**: Warm unbleached cream paper (`#F6F2E8`) and elevated stationery (`#FCFBF8`) with hairline dividers (`#D8D0C1`).
-  - **Ink**: Deep Sumi Charcoal (`#26211D`, `14.6:1` WCAG AAA contrast on Cream Paper) and Muted Ink (`#635A52`, `5.7:1` AA+).
-  - **Primary Action (`#FFE89E` Butter CTA)**: Paired with `#26211D` Sumi Ink text (`12.4:1` AAA) and a `1.5px solid #9E770B` Ochre Border to satisfy **WCAG 1.4.11 Non-Text Contrast**.
-  - **Semantic Tags**: Soft Sage Tint (`#E4EFEF`) with Deep Sage Ink (`#285854`, `6.5:1` AA+) and Azuki Tint (`#F3E6EC` / `#5C1936`) for specialized veterinary diets (*Renal*, *Urinario*).
-- **Bilingual-Ready Typography**:
-  - **Display & Headings**: `Zen Maru Gothic` (supports Argentine Spanish diacritics and full Japanese Hiragana/Katakana/Kanji).
-  - **Body & Controls**: `Noto Sans JP` with `font-variant-numeric: tabular-nums` on package weights (`1.5 kg`, `3 kg`, `15 kg`), quantities, and prices.
-
-Full design system tokens and rules live in [DESIGN.md](./DESIGN.md) and [.impeccable/design.json](./.impeccable/design.json). Product context lives in [PRODUCT.md](./PRODUCT.md), and architectural trade-offs are recorded in [docs/decisions.md](./docs/decisions.md).
+## Table of Contents
+1. [Problem & Product Scope](#1-problem--product-scope)
+2. [Design & Engineering Workflow (CV / Portfolio Overview)](#2-design--engineering-workflow-cv--portfolio-overview)
+3. [Visual Direction & Design Token Architecture](#3-visual-direction--design-token-architecture)
+4. [System Architecture & Key Features](#4-system-architecture--key-features)
+5. [Accessibility (WCAG 2.2 AA+) & Security Guarantees](#5-accessibility-wcag-22-aa--security-guarantees)
+6. [SEO & AI Search (GEO) Architecture](#6-seo--ai-search-geo-architecture)
+7. [Local Setup & Verification](#7-local-setup--verification)
 
 ---
 
-## 2. Accessibility (WCAG 2.2 AA+)
+## 1. Problem & Product Scope
 
-- **Native `<dialog>` Order Drawer**: Uses the browser's native modal `<dialog>` API (`showModal()`) for automatic top-layer focus management, `Escape` key dismissal, and `::backdrop` dimming.
-- **Semantic Controls**:
-  - Package weight selectors use `role="radiogroup"` and `role="radio"` with `aria-checked`.
-  - Filter groups use semantic `<fieldset>` and `<legend>` elements with `aria-pressed` toggle states.
-  - Screen-reader live region (`aria-live="polite"`) announces cart additions and quantity updates without interrupting keyboard focus.
-- **Reduced Motion**: Respects `prefers-reduced-motion: reduce` globally.
+Local pet shops in Argentina often lose mobile customers to slow social-media DMs or bloated e-commerce checkouts that force account creation before showing bag weights or prices. Meanwhile, fluctuating supplier price lists require frequent bulk price updates or temporary *"consult price via WhatsApp"* modes.
 
----
-
-## 3. Cybersecurity Architecture (`src/lib/security.ts`)
-
-1. **Zero-Trust Input Validation (Zod)**:
-   - All checkout fields (*Nombre*, *Teléfono*, *Dirección*, *Indicaciones*) strip ASCII control characters (`0x00–0x1F`, `0x7F`) to prevent CRLF/newline injection and enforce strict character allowlists that reject SQL injection syntax (`;`, `--`), HTML/PHP tags (`<`, `>`), and shell metacharacters (`$`, `` ` ``, `|`).
-2. **Untrusted `localStorage` Validation**:
-   - Cart persistence parses untrusted JSON through `StoredCartSchema`, cross-checking every `productId` and `variantId` against the immutable `CATALOG_PRODUCTS` dictionary and clamping quantities to integers between `1` and `50`.
-3. **Tamper-Proof WhatsApp Deep Link Builder**:
-   - Uses native `URL` and `URLSearchParams` (`https://wa.me/<digits>?text=...`) rather than raw string concatenation to prevent query-parameter smuggling.
-4. **Defense-in-Depth HTTP Security Headers (`next.config.ts`)**:
-   - Enforces `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
+**La Guarida** solves both sides:
+- **Customers (`/`, `/tienda`)**: Browse by product type, pet (*Perro*, *Gato*, *Ambos*), package weight (`1 kg`–`20 kg`), brand, and veterinary diet (*Renal*, *Urinario*, *Senior*, *Hipoalergénico*), compare automatic **price-per-kilo (`$/kg`)**, switch bag sizes inside the cart drawer, choose **Home Delivery** or **Store Pickup (`Av. Rivadavia 2850`)**, and send a formatted WhatsApp order without creating an account.
+- **Store Owner (`/admin`)**: Manage inventory, upload/compress WebP product photos, toggle stock per bag size, apply bulk brand percentage price adjustments or `% OFF` promotions, toggle global price visibility, manage dynamic categories, and track confirmed orders in SQLite.
 
 ---
 
-## 4. Local Setup & Verification
+## 2. Design & Engineering Workflow (CV / Portfolio Overview)
+
+This project was built using a structured, 4-stage **Design Engineering Workflow** that bridges visual craft and production systems:
+
+1. **Product Framing & Architectural Decisions (`PRODUCT.md` + `docs/decisions.md`)**
+   - Scoped the MVP around real neighborhood buying habits in Santa Fe (*voseo* copy, Google Business hours, WhatsApp-first fulfillment, zero-friction checkout).
+   - Documented technical trade-offs as Architecture Decision Records (ADRs) before writing abstractions.
+2. **Design System & Token-First UI (`DESIGN.md` + `globals.css`)**
+   - Defined a 3-tier CSS custom-property token architecture (Primitives → Semantic Roles → Layout/Scrollbars/Targets) and verified every foreground/background pair against WCAG 2.2 contrast ratios before building components.
+   - Replaced generic template layouts with a *Kyōkasho* stationery aesthetic, Irasutoya spot illustrations, and native HTML primitives (`<dialog>`, `<details>`/`<summary>`, semantic `<fieldset>`/`<legend>`).
+3. **Pragmatic Minimalism & Zero-Trust Engineering (`ponytail` + `Zod` + `node:sqlite`)**
+   - Applied a minimalist decision ladder: zero external UI/icon/ORM bloat, built-in `node:sqlite` locally with a zero-dependency Turso HTTPS adapter for serverless deploys, and strict Zod validation at every trust boundary (forms, `localStorage`, admin APIs, JSON-LD).
+4. **Automated Verification Gates (`test:a11y`, `test:security`, `lint`)**
+   - Every change is gated by automated TypeScript checks (`tsc --noEmit`), 12 cybersecurity unit tests (SQLi, XSS, PHP/shell injection, `localStorage` tampering, HMAC-SHA256 session verification), and 15+ WCAG 2.2 AA/AAA contrast, DOM/ARIA, and anti-slop regression assertions.
+
+---
+
+## 3. Visual Direction & Design Token Architecture
+
+Instead of a generic SaaS grid or nested card-in-card clutter, La Guarida uses an **Open Textbook (*Kyōkasho*)** aesthetic paired with commercial-free **Irasutoya** spot illustrations:
+
+- **Surfaces & Subtle Texture**: Warm unbleached cream paper (`#F6F2E8` with a soft `#F1E6C8 → #EFE4C6` gradient), elevated stationery cards (`#FCFBF8`), and a subtle warm mustard paw-print margin watermark (`body::before`, concentrated on the outer margins below the sticky header).
+- **Color Hierarchy**:
+  - **Primary CTA (`#FFE89E` Butter CTA)**: Paired with `#26211D` Sumi Ink (`12.4:1` AAA contrast) and a `1.5px solid #9E770B` Ochre Border (WCAG 1.4.11 Non-Text Contrast).
+  - **Active Filter / Weight Highlight (`#E6B84D` Mustard Active)**: `#26211D` text (`8.2:1` AAA) on active filters and selected bag-size pills.
+  - **Teal Accents (`#285854` / `#528E88` / `#E4EFEF`)**: Highlighted text, prices per kilo, primary `"Mi Pedido"` button, and custom themed scrollbars (`scrollbar-color` + `prefers-contrast: more` support).
+  - **Berry Brand Accent (`#9F195B`)**: Strictly reserved for the brand mark, active category tabs, and `"Más vendido"` badges.
+- **Typography**: `Zen Maru Gothic` for headings + `Noto Sans JP` for body/UI, with `tabular-nums` on weights, quantities, and ARS prices, `line-height: 1.5`, and `16px` (`text-base`) mobile inputs to prevent forced iOS zoom.
+
+---
+
+## 4. System Architecture & Key Features
+
+| Layer | Implementation | Key Files |
+| :--- | :--- | :--- |
+| **Landing & Local Hub** | SSR landing page with hero, category previews, Google Maps embed, official hours, and native `<details>` FAQ | [src/app/page.tsx](src/app/page.tsx), [src/config/site.ts](src/config/site.ts) |
+| **Interactive Storefront** | Dynamic category tabs (auto-hiding empty categories), category-scoped pet/size/brand/diet filters, stable lowest-size-first sorting, and native `<dialog>` Cart Drawer with Delivery/Pickup toggle | [src/components/Storefront.tsx](src/components/Storefront.tsx), [src/app/tienda/page.tsx](src/app/tienda/page.tsx) |
+| **Dual-Mode SQLite DB** | Node.js built-in `node:sqlite` (`./data/laguarida.sqlite`) locally + Turso HTTP pipeline adapter in production | [src/lib/db.ts](src/lib/db.ts) |
+| **Protected Admin Panel** | HMAC-SHA256 `HttpOnly` auth, rate limiting, product/category CRUD, WebP photo compression, inline price/stock editing, bulk brand `%` adjustments, brand `% OFF` promotions, and Confirmed Orders Log | [src/components/AdminClient.tsx](src/components/AdminClient.tsx), [src/lib/admin-auth.ts](src/lib/admin-auth.ts), [src/app/api/admin/](src/app/api/admin/products/route.ts) |
+| **SEO & AI Search (GEO)** | `PetStore`, `ItemList`, `Product`, `AggregateOffer`, and `FAQPage` JSON-LD, dynamic `/llms.txt`, `robots.ts`, `sitemap.ts`, and `1200×630` OpenGraph card | [src/lib/seo.ts](src/lib/seo.ts), [src/app/llms.txt/route.ts](src/app/llms.txt/route.ts), [src/app/opengraph-image.tsx](src/app/opengraph-image.tsx) |
+
+---
+
+## 5. Accessibility (WCAG 2.2 AA+) & Security Guarantees
+
+### Accessibility (`src/lib/a11y.test.ts`)
+- **Keyboard & Screen Readers**: WAI-ARIA `role="radiogroup"` / `role="radio"` with `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown` navigation on bag weights, `aria-live="polite"` cart announcements, `aria-pressed` filter toggles, and skip-to-main-content link.
+- **Sticky Focus Clearance & Touch Targets**: `scroll-padding-top` and `scroll-padding-bottom` prevent focused controls from hiding behind sticky bars; `8px` (`gap-2`) minimum spacing between interactive pills and pointer-aware `--target-size` (`44px` on `pointer: coarse`).
+- **Motion & Contrast**: Full `prefers-reduced-motion: reduce` support and `prefers-contrast: more` scrollbar rules.
+
+### Cybersecurity (`src/lib/security.ts`, `src/lib/admin-auth.ts`)
+- **Zero-Trust Zod Validation**: Sanitizes control characters, caps field lengths, and enforces allowlists across checkout inputs, `localStorage` cart/customer payloads, and admin mutations.
+- **Tamper-Proof WhatsApp Links**: Built exclusively via `URL` + `URLSearchParams`.
+- **Auth & Headers**: `crypto.scryptSync` + `crypto.timingSafeEqual` password check, HMAC-SHA256 `HttpOnly; SameSite=Strict` session cookie, login & order rate limiters, and strict CSP / `X-Frame-Options: DENY` / `nosniff` headers in [next.config.ts](next.config.ts).
+
+---
+
+## 6. SEO & AI Search (GEO) Architecture
+
+Designed for both local Google rankings and AI retrieval engines (ChatGPT Search, Perplexity, Gemini, Claude):
+- **`/llms.txt`**: Dynamically reads SQLite in real time to serve a structured Markdown briefing of store details, Santa Fe neighborhoods served, live ARS prices, `$/kg`, and stock status.
+- **`robots.ts` & `sitemap.ts`**: Explicitly welcomes `OAI-SearchBot`, `ChatGPT-User`, `GPTBot`, `PerplexityBot`, `ClaudeBot`, `Googlebot`, `Google-Extended`, and `Bingbot` on public routes while blocking `/admin` and `/api/`.
+- **JSON-LD Knowledge Graph**: Safe inline `<script type="application/ld+json">` (`safeJsonLd` escaping without `dangerouslySetInnerHTML`) emitting live `Product` and `AggregateOffer` schemas per category.
+
+---
+
+## 7. Local Setup & Verification
 
 ```bash
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Run automated cybersecurity validation tests (SQLi, XSS, PHP, Shell, Storage, URL encoding)
-npm run test:security
+# 2. Optional: configure environment variables (see .env.example)
+cp .env.example .env.local
 
-# Start development server
+# 3. Run automated verification suites
+npm run lint           # TypeScript strict typecheck
+npm run test:security  # 12 cybersecurity, Zod, HMAC & order schema tests
+npm run test:a11y      # WCAG 2.2 contrast, ARIA, text-size & SEO checks
+
+# 4. Start development server (http://localhost:3000)
 npm run dev
 ```
+
+*Built with Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Zod, and Node.js `node:sqlite`.*

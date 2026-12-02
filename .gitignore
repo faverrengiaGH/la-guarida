@@ -5,6 +5,8 @@ dist/
 *.log
 .env
 .env.*
+!.env.example
+data/*.sqlite*
 .impeccable/config.local.json
 .impeccable/questions/
 .impeccable/mocks/
