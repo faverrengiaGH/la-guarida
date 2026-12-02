@@ -34,9 +34,15 @@ function warnIfProductionDefaults(): void {
   }
 }
 
-function getAdminPassword(): string {
+function getAdminPassword(): string | null {
   warnIfProductionDefaults();
-  return process.env.ADMIN_PASSWORD?.trim() || "LaGuarida2026!";
+  const configured = process.env.ADMIN_PASSWORD?.trim();
+  if (configured) return configured;
+  // Fail closed in production so the public repository's dev fallback is never accepted online
+  if (process.env.NODE_ENV === "production") {
+    return null;
+  }
+  return "LaGuarida2026!";
 }
 
 function getSessionSecret(): string {
@@ -92,6 +98,9 @@ export function verifyAdminPasswordConstantTime(candidatePassword: string): bool
     return false;
   }
   const expectedPassword = getAdminPassword();
+  if (!expectedPassword) {
+    return false;
+  }
   const salt = "la-guarida-admin-salt-v1";
   const candidateHash = crypto.scryptSync(candidatePassword, salt, 32);
   const expectedHash = crypto.scryptSync(expectedPassword, salt, 32);
