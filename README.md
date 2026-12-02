@@ -1,6 +1,6 @@
 # La Guarida — Tienda de Mascotas (Santa Fe Capital)
 
-**English** | [Español](./README.es.md)
+**English** | [Español](./README.es.md) · **Live Demo:** https://la-guarida-one.vercel.app/ *(public read-only `/admin` sandbox enabled)*
 
 A design-engineered, local-first e-commerce catalog, WhatsApp order builder, and protected SQLite back-office for **La Guarida — Tienda de Mascotas** (`Av. Rivadavia 2850, Santa Fe Capital, Argentina`).
 
