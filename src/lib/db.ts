@@ -156,13 +156,17 @@ export const AdminProductInputSchema = z.object({
     .default([]),
   description: z
     .string()
-    .transform(sanitizeSingleLine)
+    .optional()
+    .default("")
+    .transform((val) => sanitizeSingleLine(val ?? ""))
     .pipe(
       z
         .string()
-        .min(5, "Agregá una breve descripción del producto.")
         .max(240, "La descripción no puede superar los 240 caracteres.")
-        .regex(SAFE_ADMIN_TEXT_REGEX, "La descripción contiene símbolos no permitidos.")
+        .refine(
+          (val) => val.length === 0 || SAFE_ADMIN_TEXT_REGEX.test(val),
+          "La descripción contiene símbolos no permitidos."
+        )
     ),
   imageUrl: SafeImageUrlSchema,
   isBestSeller: z.boolean().optional().default(false),

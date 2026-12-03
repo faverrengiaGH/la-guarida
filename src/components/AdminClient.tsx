@@ -1784,18 +1784,17 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              {/* Description */}
+              {/* Description (Optional) */}
               <div>
                 <label
                   htmlFor="prod-desc"
                   className="block text-xs font-bold text-[#26211D] mb-1"
                 >
-                  Descripción breve *
+                  Descripción breve (opcional)
                 </label>
                 <textarea
                   id="prod-desc"
                   rows={2}
-                  required
                   maxLength={240}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}

@@ -108,6 +108,19 @@ const maliciousProduct = AdminProductInputSchema.safeParse({
   variants: [{ weightLabel: "3 kg", weightKg: 3, priceArs: 18500 }],
 });
 assert.equal(maliciousProduct.success, false, "Malicious admin product payload must be rejected");
+assert.equal(
+  AdminProductInputSchema.safeParse({
+    name: "Alimento Perro Adulto",
+    brand: "Excellent",
+    category: "Alimentos",
+    animal: "Perro",
+    dietaryNeeds: ["Adulto"],
+    description: "",
+    variants: [{ weightLabel: "3 kg", weightKg: 3, priceArs: 18500 }],
+  }).success,
+  true,
+  "Admin product with empty optional description must pass"
+);
 
 // 10. Admin Category Name Schema allows valid custom categories and rejects XSS/SQLi/reserved names
 assert.equal(AdminCategoryNameSchema.safeParse("Camas y Cuchas").success, true);
